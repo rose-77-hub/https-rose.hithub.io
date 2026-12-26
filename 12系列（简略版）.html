@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>十二系 · 最适合你的另一半特质测试</title>
+<meta name="description" content="十二系情感人设配对测试：20 道文艺隐喻小题，测出最适合你的另一半特质与适配浓度。">
+<meta property="og:title" content="十二系 · 最适合你的另一半特质测试">
+<meta property="og:description" content="20 道文艺隐喻小题，测出最适合你的另一半特质与适配浓度。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#f4f0fa;
+    --bg2:#ece4f6;
+    --card:#ffffff;
+    --ink:#3a2d44;
+    --ink-soft:#6f5d78;
+    --ink-faint:#a794b3;
+    --primary:#6b3f96;
+    --primary-2:#9670c0;
+    --accent:#b893d8;
+    --line:#e7dcef;
+    --hl:#fbe9a8;
+    --shadow:0 10px 30px rgba(107,63,150,.13);
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(170deg,var(--bg) 0%,var(--bg2) 60%,#f3ecf8 100%);
+    color:var(--ink);
+    min-height:100%;
+    padding:0 18px 48px;
+  }
+  .wrap{max-width:480px;margin:0 auto;}
+  .view{display:none;animation:fade .35s ease;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ===== 封面 ===== */
+  .home-head{padding:44px 0 22px;text-align:center;}
+  .home-tag{font-size:13px;letter-spacing:.35em;color:var(--primary-2);margin-bottom:18px;}
+  .home-title{
+    font-family:"Noto Serif SC",serif;font-weight:900;
+    font-size:33px;line-height:1.4;color:var(--primary);letter-spacing:.04em;
+  }
+  .home-sub{margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.9;}
+  .home-meta{margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .home-meta span{
+    font-size:12px;color:var(--primary-2);background:#fff;border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;
+  }
+  .btn-primary{
+    display:block;width:100%;margin:28px 0 14px;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));
+    color:#fff;font-size:17px;font-weight:700;letter-spacing:.15em;
+    padding:16px;border-radius:16px;box-shadow:var(--shadow);
+  }
+  .btn-ghost{
+    display:block;width:100%;border:1px solid var(--line);background:#fff;color:var(--primary-2);
+    font-size:14px;padding:13px;border-radius:16px;cursor:pointer;
+  }
+  .type-grid{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .type-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;}
+  .type-card h4{font-family:"Noto Serif SC",serif;font-size:16px;color:var(--primary);margin-bottom:8px;}
+  .type-card p{font-size:12.5px;color:var(--ink-soft);line-height:1.85;}
+  .legend-note{margin-top:22px;text-align:center;font-size:12px;color:var(--ink-faint);line-height:1.7;}
+
+  /* ===== 答题页 ===== */
+  .quiz-top{padding:26px 0 16px;}
+  .quiz-progress{display:flex;align-items:center;gap:12px;}
+  .bar{flex:1;height:6px;background:#e7dce9;border-radius:99px;overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary-2),var(--primary));border-radius:99px;transition:width .3s ease;}
+  .quiz-count{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .quiz-q{font-family:"Noto Serif SC",serif;font-size:21px;font-weight:700;line-height:1.7;margin:26px 0 24px;}
+  .opt{
+    display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);
+    border-radius:18px;padding:17px 18px;margin-bottom:13px;font-size:15px;line-height:1.75;color:var(--ink);
+    cursor:pointer;transition:all .2s ease;
+  }
+  .opt:active{transform:scale(.98);}
+  .opt .idx{
+    display:inline-flex;width:24px;height:24px;border-radius:8px;background:var(--bg2);color:var(--primary-2);
+    font-size:12px;align-items:center;justify-content:center;margin-right:10px;font-weight:700;
+  }
+  .opt.picked{border-color:var(--primary);background:#fbeef3;}
+  .opt.picked .idx{background:var(--primary);color:#fff;}
+
+  /* ===== 结果页 · 首屏概览 ===== */
+  .result-hero{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:36px 0 24px;
+  }
+  .result-eyebrow{font-size:13px;letter-spacing:.35em;color:var(--primary-2);margin-bottom:16px;}
+  .result-tag{font-size:15px;letter-spacing:.5em;color:var(--ink-soft);margin-bottom:14px;}
+  .result-alias{font-size:12px;letter-spacing:.35em;color:var(--ink-faint);margin-bottom:8px;}
+  .result-name{
+    font-family:"Noto Serif SC",serif;font-size:44px;font-weight:900;color:var(--primary);
+    letter-spacing:.08em;line-height:1.2;
+  }
+  .result-slogan{font-family:"Noto Serif SC",serif;font-size:17px;color:var(--ink-soft);margin-top:12px;letter-spacing:.12em;}
+
+  /* 竖柱浓度谱 */
+  .spectrum-col{
+    width:100%;max-width:380px;margin:30px 0 8px;
+    background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    padding:22px 16px 14px;
+  }
+  .bars{display:flex;align-items:flex-end;justify-content:space-between;gap:5px;height:130px;}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .bar-col .pillar{
+    width:100%;max-width:18px;border-radius:6px 6px 3px 3px;min-height:4px;
+    background:linear-gradient(180deg,var(--accent),var(--primary-2));opacity:.45;
+  }
+  .bar-col.main .pillar{
+    background:linear-gradient(180deg,var(--primary-2),var(--primary));opacity:1;
+    box-shadow:0 4px 12px rgba(107,63,150,.28);
+  }
+  .bar-col .bar-label{font-size:9.5px;color:var(--ink-faint);margin-top:8px;letter-spacing:.02em;}
+  .bar-col.main .bar-label{color:var(--primary);font-weight:700;}
+  .spec-note{margin-top:12px;font-size:12px;color:var(--ink-faint);line-height:1.7;}
+
+  .result-bigpct{margin:26px 0 4px;}
+  .result-bigpct b{font-family:"Noto Serif SC",serif;font-size:56px;font-weight:900;color:var(--primary);font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+  .result-bigpct .unit{font-size:20px;color:var(--primary);font-weight:700;}
+  .result-bigpct-label{font-size:13px;letter-spacing:.35em;color:var(--ink-soft);margin-top:6px;}
+  .scroll-hint{margin-top:34px;font-size:13px;color:var(--ink-faint);letter-spacing:.15em;animation:bob 1.8s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+  /* 解读区（下滑后） */
+  .result-detail{padding-top:8px;}
+  .result-card{
+    background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+    padding:28px 24px;margin-top:18px;
+  }
+  .result-say{font-family:"Noto Serif SC",serif;font-size:15.5px;line-height:2;color:var(--ink-soft);max-width:340px;margin:0 auto;}
+  .kw-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;}
+  .kw-tags span{font-size:12px;color:var(--primary);background:var(--bg);border:1px solid var(--line);padding:6px 12px;border-radius:999px;}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:18px;}
+  .panel h3{font-size:16px;color:var(--primary);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .panel h3::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:4px;}
+  .panel p.daily{font-family:"Noto Serif SC",serif;font-size:14.5px;line-height:2;color:var(--ink);}
+  .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .profile-cell{background:var(--bg);border-radius:14px;padding:13px 14px;}
+  .profile-cell .pc-title{font-size:12px;color:var(--primary-2);margin-bottom:6px;letter-spacing:.08em;}
+  .profile-cell .pc-text{font-size:13.5px;line-height:1.8;color:var(--ink);}
+  .trait-list{list-style:none;}
+  .trait-list li{font-size:14px;line-height:1.8;padding-left:18px;position:relative;margin-bottom:10px;color:var(--ink);}
+  .trait-list li::before{content:"·";position:absolute;left:4px;color:var(--primary-2);font-weight:900;font-size:18px;}
+  .match-text{font-size:14px;line-height:1.9;color:var(--ink);}
+  .advice-list{list-style:none;}
+  .advice-list li{font-size:14px;line-height:1.8;padding:10px 12px;background:var(--bg);border-radius:12px;margin-bottom:10px;}
+
+  .sub-row{display:flex;gap:10px;}
+  .sub-card{flex:1;background:var(--bg);border-radius:14px;padding:14px;text-align:center;}
+  .sub-card .sub-name{font-size:15px;font-weight:700;color:var(--primary);margin-bottom:4px;}
+  .sub-card .sub-pct{font-size:12px;color:var(--ink-faint);}
+  .sub-card .sub-line{font-size:11.5px;color:var(--ink-soft);margin-top:6px;line-height:1.6;}
+  .share-row{display:flex;gap:10px;margin-top:18px;}
+  .share-row .btn-primary,.share-row .btn-ghost{margin:0;}
+  .share-tip{margin-top:14px;text-align:center;font-size:12.5px;color:var(--ink-faint);line-height:1.8;}
+  .copy-toast{
+    position:fixed;left:50%;bottom:60px;transform:translateX(-50%);
+    background:var(--ink);color:#fff;font-size:13px;padding:11px 18px;border-radius:12px;
+    opacity:0;pointer-events:none;transition:opacity .25s;z-index:99;
+  }
+  .copy-toast.show{opacity:.92;}
+  .again-btn{margin-top:18px;}
+
+  /* ===== 图鉴 ===== */
+  .codex-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;}
+  .codex-item h4{font-family:"Noto Serif SC",serif;font-size:17px;color:var(--primary);margin-bottom:10px;}
+  .codex-item .say{font-family:"Noto Serif SC",serif;font-size:14px;color:var(--ink);line-height:1.9;margin-bottom:10px;}
+  .codex-item p{font-size:13px;color:var(--ink-soft);line-height:1.8;margin-bottom:6px;}
+  .codex-item .c-key{color:var(--ink);}
+  .back-link{margin-top:20px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 视图：封面 ===== -->
+  <section id="view-home" class="view active">
+    <div class="home-head">
+      <div class="home-tag">情感人设 · 十二系</div>
+      <div class="home-title">最适合你的<br>另一半特质测试</div>
+      <p class="home-sub">二十道隐喻小题，看看谁会是那个<br>与你彼此合拍的人。</p>
+      <div class="home-meta">
+        <span>20 道题</span><span>约 3 分钟</span><span>12 系人格坐标</span>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="startQuiz()">开始测试</button>
+    <button class="btn-ghost" onclick="showCodex()">先看十二系物语</button>
+    <div class="type-grid" id="home-grid"></div>
+    <p class="legend-note">结果仅供娱乐参考，喜欢的人永远比标签更具体。</p>
+  </section>
+
+  <!-- ===== 视图：图鉴 ===== -->
+  <section id="view-codex" class="view">
+    <div class="quiz-top">
+      <div class="home-tag" style="letter-spacing:.35em;color:var(--primary-2);margin-bottom:10px;">12 种系型人格图鉴</div>
+      <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;color:var(--primary);">十二系 · 对你说的话</h2>
+    </div>
+    <div id="codex-list"></div>
+    <button class="btn-ghost back-link" onclick="showHome()">返回首页</button>
+  </section>
+
+  <!-- ===== 视图：答题 ===== -->
+  <section id="view-quiz" class="view">
+    <div class="quiz-top">
+      <div class="quiz-progress">
+        <div class="bar"><i id="bar-fill"></i></div>
+        <div class="quiz-count" id="quiz-count">1 / 20</div>
+      </div>
+      <div class="quiz-q" id="quiz-q"></div>
+      <div id="quiz-opts"></div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：结果 ===== -->
+  <section id="view-result" class="view">
+    <!-- 首屏：结果概览 -->
+    <div class="result-hero">
+      <div class="result-eyebrow">情感人设 · 十二系</div>
+      <div class="result-tag">你的结果</div>
+      <div class="result-alias" id="r-alias"></div>
+      <div class="result-name" id="r-name"></div>
+      <div class="result-slogan" id="r-slogan"></div>
+
+      <div class="spectrum-col">
+        <div class="bars" id="r-bars"></div>
+        <div class="spec-note" id="r-spec-note"></div>
+      </div>
+
+      <div class="result-bigpct"><b id="r-pct"></b><span class="unit">%</span></div>
+      <div class="result-bigpct-label">该系浓度</div>
+      <div class="scroll-hint">下滑看完整解读 ↓</div>
+    </div>
+
+    <!-- 下滑后：完整解读 -->
+    <div class="result-detail">
+      <div class="result-card">
+        <div class="result-say" id="r-say"></div>
+        <div class="kw-tags" id="r-kw"></div>
+      </div>
+
+      <div class="panel">
+        <h3>性格画像</h3>
+        <div class="profile-grid" id="r-profile"></div>
+      </div>
+
+    <div class="panel">
+      <h3>和他在一起的日常</h3>
+      <p class="daily" id="r-daily"></p>
+    </div>
+
+    <div class="panel">
+      <h3>你们为什么合拍</h3>
+      <p class="match-text" id="r-match"></p>
+    </div>
+
+    <div class="panel">
+      <h3>相处建议</h3>
+      <ul class="advice-list" id="r-advice"></ul>
+    </div>
+
+    <div class="panel">
+      <h3>你的次适配类型</h3>
+      <div class="sub-row" id="r-sub"></div>
+    </div>
+
+    <div class="share-row">
+      <button class="btn-primary" onclick="copyResult()">复制我的结果</button>
+      <button class="btn-ghost" onclick="showCodex()">查看图鉴</button>
+    </div>
+    <p class="share-tip">长按截图，发给那个想知道的人，<br>看看你们是不是彼此适配的那一型。</p>
+    <button class="btn-ghost again-btn" onclick="restart()">再测一次</button>
+    </div>
+  </section>
+
+</div>
+<div class="copy-toast" id="toast">结果已复制，去粘贴给朋友吧</div>
+
+<script>
+/* ================= 十二系资料 ================= */
+const TYPES = {
+  gravity: {
+    name:"重力系", alias:"GRAVITY",
+    say:"没关系的，你怎么样都没关系，想躲起来也没关系。我把你藏起来，我把你擦干净，我把你一点点拼起来。世界就只剩下我们两个了，不要害怕——我认定的轨道，不会随便偏离。",
+    kw:["笃定","长情","踏实","护短"],
+    profile:{
+      love:"动心之后就牢牢牵引，把对方认真规划进自己的未来，爱得浓也落得实。",
+      live:"事事有回应、件件有着落，用行动和付出来表达在意，是让人放心的长期主义者。",
+      soft:"害怕自己的分量变成负担，也怕认真被辜负；习惯一个人扛，不轻易说累。",
+      warn:"重量感偏强，容易用付出代替沟通；感到压力要及时说，别默默扛着。"
+    },
+    daily:"和他在一起的日子，是被稳稳托住的。出门前他会替你收好落下的东西，晚归时留着一盏灯；不用说太多，他记得你爱吃的口味，把你们的明天一点点排进日程。安静的时候各自做事，抬头时他总在视线里。",
+    match:"你需要一段稳稳落地、看得见确定性的关系。重力系的踏实与专一，正好接住你对“被认真选择”的渴望；他给的不是飘在半空的暧昧，而是把你放进现实生活里的笃定。",
+    advice:[
+      "对方的“重”是在意，不是束缚；感到压力时直接说出口，别默默承受。",
+      "提醒他留出各自的空间，重量需要被分担，而不是一个人扛着。",
+      "你要给出明确的回应和位置，他才能安心，不会反复确认。"
+    ]
+  },
+  buoyancy: {
+    name:"浮力系", alias:"BUOYANCY",
+    say:"请多花点时间在自己身上吧，我不希望这段感情阻碍你成为更好的自己，因为我不一定会一直陪在你身边啊。风来的时候我们就并肩漂着，风停了，你也该有自己的岸。",
+    kw:["松弛","独立","通透","有边界"],
+    profile:{
+      love:"可以靠得很近，也可以随时浮起来，不捆绑、不追问，关系里留足透气的空间。",
+      live:"情绪稳定，不查岗、不内耗，相处轻松自然，尊重彼此的节奏。",
+      soft:"看似什么都不在意，其实怕被关系捆住、怕失去自己的节奏。",
+      warn:"亲密表达偏少，重要节点要主动谈清楚，别让他的淡被误读成不在意。"
+    },
+    daily:"你们像两条并行的水道，各自奔流，偶尔在一处汇合。他不查岗、不黏人，你忙着自己的事时他各自精彩；见面时聊见闻、说笑，分寸都刚刚好。风来并肩漂着，风停了各自有岸。",
+    match:"你容易被浓烈和拉扯消耗，而浮力系的松弛正好让你松下来。和他在一起不用紧绷、不用猜，关系是轻盈而有退路的；你需要的不是被缠住，而是被尊重地靠近。",
+    advice:[
+      "别把他的“淡”误读成不爱，给他空间的同时，也要说出你需要的回应。",
+      "重要的关系节点，可以主动一起谈清楚，帮他适应承诺。",
+      "保持各自的社交和爱好，你们的关系会因为各自发光而更有吸引力。"
+    ]
+  },
+  wave: {
+    name:"电波系", alias:"DENPA",
+    say:"我的思绪常常跑到很远的地方，话题也会突然跳台，但你是那个能在我乱糟糟的脑内小剧场里坐下的人。不用懂我的全部，只要某一个瞬间，你刚好对上了我的频率。",
+    kw:["跳脱","同频","有趣","独特"],
+    profile:{
+      love:"想法自成一套，靠感觉和氛围运作，喜欢得很浪漫，却很难被按流程表达。",
+      live:"脑洞大、跳脱有趣，和他聊天永远有新鲜感，擅长制造只有你们懂的冷门梗。",
+      soft:"频率不被懂的时候，会悄悄退到自己的小世界里。",
+      warn:"想法飘忽，现实约定要落到具体安排，别让思路跟着风走。"
+    },
+    daily:"和他聊天像在拆盲盒，话题随时拐弯，忽然冒出一个古怪的念头拉你冲进暮色。别人接不住的奇怪梗，他一秒懂；你们有专属的暗号和冷门默契，相处永远有新鲜感。",
+    match:"你内心也藏着奇怪而柔软的一面，电波系能接住你那些“别人听不懂”的瞬间。你们之间最吸引人的不是条件匹配，而是同频的默契——他懂你的跳跃，也欣赏你的特别。",
+    advice:[
+      "频率需要主动磨合：聊不到一块时别急着否定，多给他一点表达的空间。",
+      "重要的现实约定要落到具体安排上，避免他的思路飘走。",
+      "一起开发共同爱好，把天马行空变成你们专属的回忆素材。"
+    ]
+  },
+  deep: {
+    name:"深海系", alias:"DEEP SEA",
+    say:"我话不多，心事都沉在水底，可你要是潜下来，会看见那里安静又辽阔。我不擅长把难过说出口，但你留下的每一句话，我都沉在最深处，慢慢记着。",
+    kw:["沉静","包容","深情","内敛"],
+    profile:{
+      love:"表面风平浪静，情绪全沉在底下，一句话在心里过三遍才决定要不要出口。",
+      live:"观察力强、包容度高，不轻易情绪化，给人稳重可靠的感觉，习惯独自消化压力。",
+      soft:"心事沉得太深，习惯独自消化，不轻易示弱。",
+      warn:"沉默冷处理容易让人猜不透，情绪要学着说出口，别积压到一次爆发。"
+    },
+    daily:"他话不多，像安静的深海。难过时不吵不闹，自己慢慢消化；可你说过的每句话，他都沉在最深处记着。你潜下来，会看见那里辽阔又温柔，需要很久，才有人走到他心里。",
+    match:"你外表或许热闹，但内心也需要一个能安静待着的人。深海系的沉稳不会惊扰你，他深沉的共情力能读懂你没说出口的部分；你要的踏实感，他藏在每一个默默托住你的瞬间里。",
+    advice:[
+      "别逼他立刻表态，给他慢慢沉底再开口的时间。",
+      "主动留意他的沉默信号，主动追问“你是不是有事憋着”，比猜更有效。",
+      "鼓励他把情绪讲出来，情绪被看见之后，他才不容易一次爆发。"
+    ]
+  },
+  moon: {
+    name:"月光系", alias:"MOONLIGHT",
+    say:"我不会把你整个人照亮，也不会把你攥在手心。我就在窗边这样静静照着你，你累了可以靠过来，想走的时候，月光也不会拦你。",
+    kw:["温柔","陪伴","安静","分寸感"],
+    profile:{
+      love:"温柔不刺眼，擅长恰到好处的陪伴，可一旦有人要求“全部”，会本能退半步。",
+      live:"善良不争抢，情绪上给人安全感，很少制造冲突和压力，耐心十足。",
+      soft:"怕被要求“全部”，不擅长把承诺说出口。",
+      warn:"回避冲突、承诺偏软，涉及未来要引导他正面表态。"
+    },
+    daily:"他像窗边的月光，不刺眼也不烫人。你累了靠过来，他在旁边静静陪着；不抢话、不施压，情绪上给人松一口气的安稳。你想走时，月光也不会拦你。",
+    match:"你在关系里最需要的是被温柔对待，月光系的陪伴感正好填补这份需求。他不抢话、不施压，只是安静地陪着你；你累的时候，他是那种让人卸下防备的港湾。",
+    advice:[
+      "涉及承诺和未来的事，要引导他正面回应，不能一直靠感觉拖着。",
+      "多留意他的委屈，温柔的人常常把自己的需求藏在最后。",
+      "冲突发生时主动把话摊开，避免他一味退让、问题却没解决。"
+    ]
+  },
+  mine: {
+    name:"地雷系", alias:"JIRAI",
+    say:"我平时很好说话，只是有些地方真的碰不得。我的雷区底下埋着的是底线和骄傲，只要你尊重我，我比谁都安分；可要是踩上来了，我也不会假装不疼。",
+    kw:["有棱角","原则感","爱憎分明","护底线"],
+    profile:{
+      love:"外表乖顺，内部埋着雷区；不是脾气差，而是有些底线真的碰不得。",
+      live:"原则感强、恩怨分明，被尊重时很好相处，越界时会直接亮态度。",
+      soft:"雷区底下是骄傲和自尊，被尊重时比谁都安分。",
+      warn:"爆发来得直接，先接住情绪再沟通；别反复试探同一个雷区。"
+    },
+    daily:"平时好说话，分寸感清清楚楚；可一旦踩到他划好的界线，他会直接亮态度，不装不讨好。他爱憎分明，认可的人会稳稳护着，冒犯过的事也记得牢。和他相处，规矩反而让人安心。",
+    match:"你欣赏有原则、有脾气的真实感，地雷系的棱角反而让你觉得可靠。他不讨好、不伪装，爱憎分明；和他在一起，关系里没有弯弯绕绕，底线清楚反而让人安心。",
+    advice:[
+      "把自己的雷区也讲清楚，互相尊重边界，比反复试探安全得多。",
+      "他亮态度时先接住情绪，别当场硬刚，事后再沟通事情本身。",
+      "避免翻旧账和言语挑衅，地雷最忌讳被反复踩同一个位置。"
+    ]
+  },
+  yandere: {
+    name:"郁娇系", alias:"UTSU",
+    say:"我总是不安，总想把你抓得更紧一点，怕你走，怕你变，怕这份热闹是借来的。我缠人是因为太软，你若愿意多留一会儿，我所有的棱角都会化成心软。",
+    kw:["敏感","依恋","心软","浓烈"],
+    profile:{
+      love:"越不安越想抓住，软下来让人心疼，缠起来又让人喘不过气。",
+      live:"专一热情，把关系看得很重，心软、会哄人，情绪依赖外露。",
+      soft:"怕热闹是借来的，怕对方走着走着就变了。",
+      warn:"不安容易变成拉扯，要守住自己的边界，也帮他把安全感长在自己身上。"
+    },
+    daily:"他总想把你抓紧一点，消息盼着秒回，情绪写在脸上。软下来让人心疼，缠起来又有点喘不过气；可只要你多留一会儿、给句准话，他所有棱角都会化成心软，把最好的都捧给你。",
+    match:"你内心也有柔软和需要被确认的部分，郁娇系的浓烈依恋会让你感到被强烈需要。他把全部心思放在你身上，这种“被偏爱到极致”的感觉，正是你在关系里渴望的确定性。",
+    advice:[
+      "他的不安需要稳定回应，主动报备和表达在意，能减少很多拉扯。",
+      "温柔地守住自己的边界，别被情绪带着走，过度迁就会让双方都累。",
+      "鼓励他建立自己的生活重心，安全感最终要一部分长在他自己身上。"
+    ]
+  },
+  tsundere: {
+    name:"傲沉系", alias:"TSUNKURE",
+    say:"我才不是特意为你做的……只是刚好顺路。嘴上说着不要，心里早就过不去了。别拆穿我的别扭，等四下无人的时候，我才肯把软的那一面，一点点给你看。",
+    kw:["别扭","嘴硬","外冷内热","专一"],
+    profile:{
+      love:"骄傲是保护壳，嘴上推开，内心盼着对方留下；越在意，越别扭。",
+      live:"要强、专一，认准了就默默扛下很多事，只是不擅长把在意直说出口。",
+      soft:"骄傲是壳，独处时才敢承认自己有多在意。",
+      warn:"爱冷战、口是心非，顺着面子递台阶，私下再慢慢聊开。"
+    },
+    daily:"他嘴上说顺路，手却把事都办妥；明明在意，偏要推开一步。别拆穿他的别扭，等四下无人，他才肯把软的那一点点露给你看。对外是冰山，只在你面前化一角。",
+    match:"你能读懂倔强背后的温柔，傲沉系的反差恰恰最戳你。他对外骄傲冷淡，只对你一个人卸下防备；这种“唯独对你不同”的偏爱，比直白的示好更让你心动。",
+    advice:[
+      "别被他的反话劝退，顺着他的面子递台阶，他会记你的好。",
+      "私下里温柔戳破他的嘴硬，给他安全表达情绪的空间。",
+      "当众给他留面子，敏感的骄傲需要被照顾，而不是被拆台。"
+    ]
+  },
+  sober: {
+    name:"清醒系", alias:"CLEAR",
+    say:"我心动是真的，可我也会把账算清楚。我不会让自己狼狈，也不会骗你画饼；喜欢你的时候我认真投入，走不下去我也坦诚收尾。清醒地爱，总好过糊涂地耗着。",
+    kw:["清醒","理性","坦诚","有退路"],
+    profile:{
+      love:"心动归心动，边界、成本、止损都算得明白，永远给自己留一条退路。",
+      live:"独立、情绪自控，不恋爱脑，遇到问题优先解决问题而非沉溺情绪。",
+      soft:"太明白感情解决不了所有问题，所以不敢全情扑进去。",
+      warn:"理性偏多显得冷淡，偶尔主动带他感受情绪，别把克制当不爱。"
+    },
+    daily:"他心动是真的，账也算得清楚。喜欢你时认真投入，不画饼、不糊弄；走不下去也坦诚收尾。相处里他把边界划得明白，不让自己狼狈，也不让你被亏欠。",
+    match:"你在关系里也害怕被冲昏头脑，清醒系的理性给你一份踏实的安全感。他不骗你、不糊弄你，喜欢就认真投入，不合适也坦诚收尾；和他在一起，你不会狼狈，也不会被亏欠。",
+    advice:[
+      "接受他的表达方式偏克制，别把理性当成不够爱。",
+      "偶尔主动制造感性时刻，带他跳出“算账模式”感受情绪。",
+      "重要的事当面聊清楚，清晰的边界对你们是加分项，不是疏远。"
+    ]
+  },
+  guard: {
+    name:"守护系", alias:"GUARD",
+    say:"你的口味、日程、随口提过的一句话，我都记得。我不太会说漂亮话，只是想把喜欢做成一件件具体的事——你回头的时候，我总在，事情我来处理。",
+    kw:["细致","行动派","靠谱","体贴"],
+    profile:{
+      love:"把喜欢不落空地做成具体的事，记得你的口味、日程和随口提过的一句话。",
+      live:"情绪稳定，遇到问题先想办法扛下来，是现实里的托底者，温柔周到、护短。",
+      soft:"习惯付出，自己的需求常常排在最后。",
+      warn:"付出感重，也要主动问问他累不累，别把周到当成理所当然。"
+    },
+    daily:"他的喜欢都落在具体的事上：你的口味、日程、随口提过的话，他都记得。回头时人总在，事情他来处理；不说漂亮话，却把你的生活照顾得妥妥帖帖。",
+    match:"你渴望被认真放在心上，守护系的偏爱全在具体行动里。他记得你所有细碎的喜好，把你的生活安排妥帖；这种被照顾、被惦记的踏实感，正是你最需要的亲密关系形态。",
+    advice:[
+      "看见并亲口肯定他的付出，被记得的人也别忘了回应他。",
+      "主动问问他自己累不累，守护的人也需要被照顾。",
+      "别把他的周到当成理所当然，双向记挂才能长久。"
+    ]
+  },
+  depend: {
+    name:"依赖系", alias:"DEPEND",
+    say:"你在，我才稳。我需要被回应、被确认，需要一个清清楚楚的位置。别让我猜，也别忽冷忽热；你把我放在心上，我就敢把整个人交给你。",
+    kw:["坦诚","黏人","需要确认","专一"],
+    profile:{
+      love:"需要被回应、被确认、被放在明确的位置上，你在身边他才稳。",
+      live:"喜欢黏人、主动表达需要，坦诚不藏着掖着，不玩暧昧，情绪直接。",
+      soft:"需要被放在明确的位置上，一冷下来就会不安。",
+      warn:"独立性偏弱，明确给出身份和承诺，鼓励他发展自己的圈子。"
+    },
+    daily:"你在，他才稳。消息盼着回应，情绪直接写在脸上，不玩暧昧、不绕弯子。你把他放在心上，他就敢把整个人交给你；被稳稳需要着，也会让你觉得自己很重要。",
+    match:"你喜欢在关系里被需要、被明确选择的感觉，依赖系的坦诚正好满足这份需求。他不暧昧、不游离，直白地把你放进自己的位置；被人稳稳地依赖着，也会让你觉得自己重要。",
+    advice:[
+      "明确给出身份和承诺，减少他的不确定感，关系会顺很多。",
+      "鼓励他发展自己的朋友和爱好，适度独立对双方都健康。",
+      "他的情绪需求要及时回应，冷处理最容易让依赖系不安。"
+    ]
+  },
+  light: {
+    name:"轻浮系", alias:"DRIFT",
+    say:"我来得很快，笑起来也热闹，看着最好接近。可我其实很难靠岸，怕被定义、怕被绑住。你若真心，别急着攥住我；风停留过的地方，我也许会记得很久。",
+    kw:["鲜活","风趣","好接近","难靠岸"],
+    profile:{
+      love:"热情来得快，社交能力强，看着最好靠近，其实最难真正靠岸。",
+      live:"阳光洒脱，相处轻松有趣，擅长提供情绪价值和新鲜感，承诺感需要慢慢观察。",
+      soft:"怕被定义、怕被绑住，所以先一步飘走。",
+      warn:"热情易转移，关系节奏握在自己手里，始终不给位置就及时收回期待。"
+    },
+    daily:"他来得快，笑起来热闹，看着最好接近。相处轻松有趣，话题不断；可真心要慢慢等，风停留过的地方，他也许会记很久。别急着攥住，看他热情退去之后的样子。",
+    match:"你容易被有趣、鲜活的气质吸引，轻浮系的热情和风趣正好带来心动的火花。他像一阵风，轻松自由；如果你的内心足够笃定，这份飘忽反而会变成关系里不沉闷的调剂。",
+    advice:[
+      "别被初期的热烈带着跑，观察他热情退去之后的稳定表现。",
+      "把关系节奏握在自己手里，确认自己是被认真选择的那一个。",
+      "如果他始终不愿给明确位置，及时收回期待，别硬靠岸。"
+    ]
+  }
+};
+
+/* 各系一句短 slogan（结果首屏） */
+const TAGLINE = {
+  gravity:"爱得重，落得实。",
+  buoyancy:"随风轻，各自岸。",
+  wave:"频率对上，就懂了。",
+  deep:"话沉底，情藏深。",
+  moon:"不灼热，静静照。",
+  mine:"有棱角，守底线。",
+  yandere:"越不安，越抓紧。",
+  tsundere:"嘴硬着，心软着。",
+  sober:"心动真，账算清。",
+  guard:"说得少，做得多。",
+  depend:"被确认，才安心。",
+  light:"来得快，难靠岸。"
+};
+
+/* ================= 题目（文艺隐喻 · 含蓄映射） =================
+   选项 tags: [主系(+2), 副系(+1)] */
+const QUESTIONS = [
+  { q:"夜色里，你更想成为怎样的光？", options:[
+    { t:"窗边的月亮，静静照着不声张", tags:["moon","deep"] },
+    { t:"手边的灯，把暗处都替他照亮", tags:["guard","sober"] },
+    { t:"天外的流星，划到哪里算哪里", tags:["wave","light"] },
+    { t:"不落的恒星，只围着一颗星转", tags:["gravity","yandere"] }
+  ]},
+  { q:"一段关系走到僵持，你心里更接近哪种天气？", options:[
+    { t:"一场即将停的雨，先各自淋湿", tags:["deep","sober"] },
+    { t:"嘴硬的冷空气，手却递来温水", tags:["tsundere","guard"] },
+    { t:"压着雷的云，踩到边界就响", tags:["mine","sober"] },
+    { t:"忽然放晴，先低头凑过去", tags:["yandere","depend"] }
+  ]},
+  { q:"一个人身上最让你安心的是？", options:[
+    { t:"山一样不动，托付的事都有回音", tags:["gravity","guard"] },
+    { t:"无风的湖面，波澜不起也不纠缠", tags:["buoyancy","sober"] },
+    { t:"会走岔的小路，沿途总有新风景", tags:["wave","moon"] },
+    { t:"只落在你身上的视线，躲不开", tags:["yandere","mine"] }
+  ]},
+  { q:"他漏记了你们在意的日子，你留意的是？", options:[
+    { t:"事后悄悄补上，不提自己的累", tags:["deep","guard"] },
+    { t:"找着别扭的借口，补得格外用力", tags:["tsundere","gravity"] },
+    { t:"坦白疏忽，不拿话遮掩", tags:["sober","mine"] },
+    { t:"反复确认你还在不在意，怕你走远", tags:["depend","yandere"] }
+  ]},
+  { q:"回头看一段关系的结束，最疼你的是？", options:[
+    { t:"一阵风来过，后来连痕迹都轻", tags:["light","wave"] },
+    { t:"越捆越紧的绳，连呼吸都不自由", tags:["gravity","yandere"] },
+    { t:"沉在水底的话，始终没浮上来", tags:["deep","buoyancy"] },
+    { t:"被反复踏入的界线", tags:["mine","tsundere"] }
+  ]},
+  { q:"你更容易被哪种惦记打动？", options:[
+    { t:"藏在日程里的细碎照料", tags:["guard","deep"] },
+    { t:"不声不响，就在旁边待着", tags:["moon","deep"] },
+    { t:"潮汐一样的目光，只围着你来去", tags:["gravity","yandere"] },
+    { t:"递到面前的花，毫不掩饰", tags:["light","tsundere"] }
+  ]},
+  { q:"一个清闲的午后，你想和他待成？", options:[
+    { t:"两间并排的小屋，各自亮灯", tags:["moon","deep"] },
+    { t:"他把琐碎收好，顺手带点吃的来", tags:["guard","moon"] },
+    { t:"一条临时拐出去的小路", tags:["wave","light"] },
+    { t:"缠在一处的藤，挨到天黑", tags:["gravity","depend"] }
+  ]},
+  { q:"他难过时，更像哪一种声响？", options:[
+    { t:"闭门的潮声，自己慢慢退", tags:["deep","tsundere"] },
+    { t:"把委屈摊开，等风来哄", tags:["yandere","depend"] },
+    { t:"嘴上关着门，人却没走", tags:["tsundere","mine"] },
+    { t:"收进抽屉的情绪，不外放", tags:["sober","moon"] }
+  ]},
+  { q:"相处久了，你最想留住的是？", options:[
+    { t:"写清落款和归期的船票", tags:["depend","gravity"] },
+    { t:"两片各自飘的云，不拴一条绳", tags:["buoyancy","sober"] },
+    { t:"记得住彼此习惯的港湾", tags:["guard","moon"] },
+    { t:"调到同一频段的两个电台", tags:["wave","tsundere"] }
+  ]},
+  { q:"收到一份心意，最戳中你的是？", options:[
+    { t:"很久前提过的话，被一直记到现在", tags:["guard","deep"] },
+    { t:"郑重其事，用了心思的安排", tags:["gravity","tsundere"] },
+    { t:"一件只有你们懂的冷门小物", tags:["wave","light"] },
+    { t:"亲手做的，笨拙又认真", tags:["yandere","moon"] }
+  ]},
+  { q:"隔着距离时，你们更像？", options:[
+    { t:"两条各自蜿蜒的河，汇合再交换浪花", tags:["buoyancy","wave"] },
+    { t:"写进日程的归期，一次次赴约", tags:["guard","depend"] },
+    { t:"沉在水底的想念，水面无痕", tags:["deep","tsundere"] },
+    { t:"一直亮着的屏幕，舍不得挂断", tags:["gravity","yandere"] }
+  ]},
+  { q:"哪一种反差最让你挪不开眼？", options:[
+    { t:"对外是冰山，只在你面前化开一角", tags:["tsundere","mine"] },
+    { t:"月色般柔和，落定后再不挪开", tags:["moon","gravity"] },
+    { t:"思路乱飞的人，托底时格外稳", tags:["wave","guard"] },
+    { t:"自在的风，骨子里怕被留在原地", tags:["light","yandere"] }
+  ]},
+  { q:"他的消息，哪种节奏像安稳的节拍？", options:[
+    { t:"话少，每条都落得有回音", tags:["deep","sober"] },
+    { t:"很快回复，情绪摊在字里", tags:["depend","yandere"] },
+    { t:"话题来回跳，冷不丁抛个梗", tags:["wave","light"] },
+    { t:"字里行间留着你讲过的小事", tags:["guard","moon"] }
+  ]},
+  { q:"意见不合时，你欣赏他怎样收场？", options:[
+    { t:"把是非摊开，一条条说明白", tags:["sober","mine"] },
+    { t:"先让步，舍不得你难过", tags:["guard","yandere"] },
+    { t:"退一步嘴还硬，回头自己别扭", tags:["tsundere","deep"] },
+    { t:"各自静一静，等风转回来", tags:["buoyancy","moon"] }
+  ]},
+  { q:"他身边的世界，你希望是？", options:[
+    { t:"圈子不杂，心思多半落在你身上", tags:["gravity","guard"] },
+    { t:"朋友满座，热闹归热闹分寸清楚", tags:["buoyancy","light"] },
+    { t:"独来独往，守着自己的小世界", tags:["deep","wave"] },
+    { t:"去哪都想带着你，影子贴着你", tags:["depend","tsundere"] }
+  ]},
+  { q:"哪句话一出口，你就卸了防备？", options:[
+    { t:"“事情我来安排，你跟着就好”", tags:["guard","gravity"] },
+    { t:"“不想说话也没事，我在旁边陪着”", tags:["moon","deep"] },
+    { t:"“有什么摊开说，别让我猜”", tags:["sober","mine"] },
+    { t:"“别走，我这副样子只给过你”", tags:["yandere","depend"] }
+  ]},
+  { q:"你心里的浪漫更像？", options:[
+    { t:"落地生根，日常里互相托住", tags:["gravity","guard"] },
+    { t:"云淡风轻，各自自在又惦记", tags:["buoyancy","moon"] },
+    { t:"两个奇怪频率，某处对上了", tags:["wave","tsundere"] },
+    { t:"拉扯的潮汐，退了又凑回来", tags:["yandere","mine"] }
+  ]},
+  { q:"他带着烦心事找来，你盼他？", options:[
+    { t:"把问题讲清楚，一起找出口", tags:["sober","wave"] },
+    { t:"安静听完，转头默默扛下", tags:["guard","deep"] },
+    { t:"情绪先上来，非要你哄到好转", tags:["depend","yandere"] },
+    { t:"嘴硬说没事，等你追问到底", tags:["tsundere","mine"] }
+  ]},
+  { q:"关于以后，你希望他怎么打算？", options:[
+    { t:"把计划走成脚印，一步步兑现", tags:["guard","gravity"] },
+    { t:"活在此刻，诺言不挂嘴边", tags:["moon","buoyancy"] },
+    { t:"想得又远又深，心事藏在水底", tags:["deep","tsundere"] },
+    { t:"看不清就直说，不拿话糊弄", tags:["sober","mine"] }
+  ]},
+  { q:"若只挑一个意象形容你想靠近的人，是？", options:[
+    { t:"压得住风浪的岸", tags:["gravity","guard"] },
+    { t:"无牵无绊的风", tags:["buoyancy","sober"] },
+    { t:"轨道奇特的星", tags:["wave","tsundere"] },
+    { t:"不烫的月光", tags:["moon","yandere"] }
+  ]}
+];
+
+/* ================= 状态与渲染 ================= */
+let scores = {};
+let current = 0;
+let lastResult = null;
+const TYPE_ORDER = Object.keys(TYPES);
+
+function showView(id){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function showHome(){ showView("view-home"); renderHomeGrid(); }
+
+function renderHomeGrid(){
+  document.getElementById("home-grid").innerHTML = Object.values(TYPES).map(t=>`
+    <div class="type-card">
+      <h4>${t.name}</h4>
+      <p>${t.say}</p>
+    </div>`).join("");
+}
+
+function showCodex(){
+  document.getElementById("codex-list").innerHTML = Object.values(TYPES).map(t=>`
+    <div class="codex-item">
+      <h4>${t.name} · ${t.alias}</h4>
+      <div class="say">${t.say}</div>
+      <p><span class="c-key">情感模式：</span>${t.profile.love}</p>
+      <p><span class="c-key">相处表现：</span>${t.profile.live}</p>
+      <p><span class="c-key">内心软肋：</span>${t.profile.soft}</p>
+      <p><span class="c-key">相处提醒：</span>${t.profile.warn}</p>
+    </div>`).join("");
+  showView("view-codex");
+}
+
+function startQuiz(){
+  scores = {};
+  TYPE_ORDER.forEach(k=>scores[k]=0);
+  current = 0;
+  renderQuestion();
+  showView("view-quiz");
+}
+
+function renderQuestion(){
+  const item = QUESTIONS[current];
+  document.getElementById("quiz-count").textContent = `${current+1} / ${QUESTIONS.length}`;
+  document.getElementById("bar-fill").style.width = ((current)/QUESTIONS.length*100)+"%";
+  document.getElementById("quiz-q").textContent = item.q;
+  document.getElementById("quiz-opts").innerHTML = item.options.map((o,i)=>`
+    <button class="opt" data-i="${i}" onclick="pick(${i})">
+      <span class="idx">${["A","B","C","D"][i]}</span>${o.t}
+    </button>`).join("");
+}
+
+function pick(i){
+  const opts = document.querySelectorAll(".opt");
+  opts.forEach((el,idx)=>{ el.classList.toggle("picked", idx===i); el.disabled = true; });
+  const tags = QUESTIONS[current].options[i].tags;
+  scores[tags[0]] += 2;
+  scores[tags[1]] += 1;
+  setTimeout(()=>{
+    current++;
+    if(current < QUESTIONS.length){ renderQuestion(); }
+    else { showResult(); }
+  }, 260);
+}
+
+function showResult(){
+  const sorted = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const [mainKey] = sorted[0];
+  const [sub1Key] = sorted[1];
+  const [sub2Key] = sorted[2];
+  const main = TYPES[mainKey];
+  const maxPossible = QUESTIONS.length * 2;
+  const pct = Math.round(scores[mainKey] / maxPossible * 100);
+  lastResult = { key:mainKey, pct };
+
+  document.getElementById("r-alias").textContent = main.alias;
+  document.getElementById("r-name").textContent = main.name;
+  document.getElementById("r-slogan").textContent = TAGLINE[mainKey];
+  document.getElementById("r-say").textContent = main.say;
+  document.getElementById("r-kw").innerHTML = main.kw.map(k=>`<span>${k}</span>`).join("");
+  document.getElementById("r-pct").textContent = pct;
+
+  /* 竖柱浓度谱 */
+  const pctOf = k => Math.round(scores[k] / maxPossible * 100);
+  document.getElementById("r-bars").innerHTML = TYPE_ORDER.map(k=>{
+    const v = pctOf(k);
+    const cls = k===mainKey ? "bar-col main" : "bar-col";
+    const label = TYPES[k].name.replace("系","");
+    return `<div class="${cls}">
+      <div class="pillar" style="height:${Math.max(v,4)}%"></div>
+      <div class="bar-label">${label}</div>
+    </div>`;
+  }).join("");
+
+  const high = sorted[0], low = sorted[sorted.length-1];
+  document.getElementById("r-spec-note").textContent =
+    `十二系浓淡谱 · 最高「${TYPES[high[0]].name}」${pctOf(high[0])}%，最低「${TYPES[low[0]].name}」${pctOf(low[0])}%`;
+
+  document.getElementById("r-profile").innerHTML = [
+    ["情感模式", main.profile.love],
+    ["相处表现", main.profile.live],
+    ["内心软肋", main.profile.soft],
+    ["相处提醒", main.profile.warn]
+  ].map(([t,x])=>`
+    <div class="profile-cell">
+      <div class="pc-title">${t}</div>
+      <div class="pc-text">${x}</div>
+    </div>`).join("");
+
+  document.getElementById("r-daily").textContent = main.daily;
+  document.getElementById("r-match").textContent = main.match;
+  document.getElementById("r-advice").innerHTML = main.advice.map(a=>`<li>${a}</li>`).join("");
+
+  const subPct = k => Math.round(scores[k] / maxPossible * 100);
+  document.getElementById("r-sub").innerHTML = `
+    <div class="sub-card">
+      <div class="sub-name">${TYPES[sub1Key].name}</div>
+      <div class="sub-pct">浓度 ${subPct(sub1Key)}%</div>
+      <div class="sub-line">${TYPES[sub1Key].profile.live}</div>
+    </div>
+    <div class="sub-card">
+      <div class="sub-name">${TYPES[sub2Key].name}</div>
+      <div class="sub-pct">浓度 ${subPct(sub2Key)}%</div>
+      <div class="sub-line">${TYPES[sub2Key].profile.live}</div>
+    </div>`;
+  showView("view-result");
+}
+
+function copyResult(){
+  const main = TYPES[lastResult.key];
+  const text = `我在十二系测出的适配另一半是【${main.name} · ${main.alias}】——「${main.say}」适配度 ${lastResult.pct}%。你也来测测，看我们是不是彼此适配的那一型。`;
+  const toast = document.getElementById("toast");
+  const done = ()=>{ toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"),1800); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  } else {
+    fallbackCopy(text,done);
+  }
+}
+
+function fallbackCopy(text,cb){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); cb(); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+function restart(){ startQuiz(); }
+renderHomeGrid();
+</script>
+</body>
+</html>
